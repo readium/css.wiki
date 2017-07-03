@@ -4,7 +4,7 @@ We’ll try to explain our design choices and the compromises we have to made as
 
 ## Scope of the project
 
-As stated in [the Readium Baseline repository], what we have to manage:
+As stated in [the Readium Baseline repository](https://github.com/edrlab/readium-baseline), what we have to manage:
 
 - CSS Reset for the (web) app
 - Pagination (will probably require normalization in some places)
