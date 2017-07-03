@@ -1,4 +1,8 @@
-Reading systems have to deal with extra issues authors might not know of. **Performance, cross-platform implementations, number of platforms supported, webviews’ CSS and JS support, user settings management, etc. are many problems we have to take into account.** As a consequence, design and development often results in technical compromises.
+Reading systems have to deal with extra issues authors might not know of. 
+
+**Performance, cross-platform implementations, number of platforms supported, webviews’ CSS and JS support, user settings management, etc. are many problems we have to take into account.** 
+
+As a consequence, design and development often results in technical compromises.
 
 We’ll try to explain our design choices and the compromises we have to made as regularly as possible.
 
