@@ -2,9 +2,9 @@ We’ll probably have to **build an “interceptor” CSS to sanitize CSS author
 
 **Ideally, it could be done using selectors’ specificity and the cascade** (loading interceptor and overriding styles after the author’s stylesheets), but it will be up to authors to play nicely since everything will be documented.
 
-I’m **not in favor of adding classes or attributes in the DOM** since authors may find and use them to design all kind of weird hacks. I prefer to let future implementers decide if they want to do that, because I don’t want to impose something which could become a technical debt at some point.
+** Adding classes or attributes in the DOM** might prove problematic since authors may find and use them to design all kind of weird hacks. It would be more reasonable to let future implementers decide if they want to do that, without imposing something which could become a technical debt at some point.
 
-I would have loved to manage that with CSS custom properties (a.k.a. CSS variables) since it solves many issues with little effort… but [IE and Android are problematic](http://caniuse.com/#feat=css-variables).
+Manage that with CSS custom properties (a.k.a. CSS variables) would have been a great option since it solves many issues with little effort… but [IE and Android are problematic](http://caniuse.com/#feat=css-variables).
 
 Another possibility is to create a random class on the fly, so that we can scope stricter rules for stuff we must enforce, especially when it comes to a11y (Open Dyslexic, etc.).
 
