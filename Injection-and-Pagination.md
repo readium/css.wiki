@@ -1,8 +1,8 @@
 ## Injection
 
-**In order to scope authors’ styles and provide a reliable context, we’ll probably have to use `iframe` or webviews.** Indeed, it kind of behaves like a nested window in the browser e.g. `height: 100vh` is 100% of the `iframe` or webview’s height.
+**In order to scope authors’ styles and provide a reliable context, we’ll use web views (apps) and possibly an `iframe` (web apps).** Indeed, it kind of behaves like a nested window in the browser e.g. `height: 100vh` is 100% of the web view’s and `iframe`’s height.
 
-**[Web components (and the Shadow DOM)](https://developers.google.com/web/fundamentals/getting-started/primers/shadowdom) could be seen as another option mid-term but it currently needs polyfilling.**
+**[Web components (and the Shadow DOM)](https://developers.google.com/web/fundamentals/getting-started/primers/shadowdom) could be seen as another option for the web version long-term but it currently needs polyfilling.**
 
 What’s interesting in shadow DOM is the CSS scoping (+ you can create custom elements like `<book-page>`, `<book-header>`, etc.), but it doesn’t provide a security boundary like `iframe`.
 
@@ -40,6 +40,8 @@ It would be interesting to do some research on the [Opera Reader implementation]
 
 It **relies on the multicolumn implementation in webkit** so we might think it doesn’t bloat Chrome that much but they’ve been aggressively removing stuff which impacts performance in the source code for a while. Removal includes specs Apple specifically implemented for iBooks from 2009–2012 ([e.g. `-webkit-line-box-contain`](https://groups.google.com/a/chromium.org/forum/#!msg/blink-dev/rKDXtqvgDv4/1Q5ByQllDAAJ)).
 
+Finally, there are issues with nested columns in the current webkit implementation.
+
 **CSS Regions could be seen as another option but developments have been stalling as well, available polyfills lack some important features, etc.**
 
 Performance is also a huge problem. For instance, the [Adaptive Layout JavaScript-based implementation](http://sorotokin.com/adaptive-layout/) takes 3 seconds to “turn a page” on a low-cost-mid-range Android device released in 2016. And you can expect CSS regions to take twice the time columns require for rendering in perfect conditions.
@@ -48,6 +50,6 @@ Regions are not ready for prime time, although Microsoft has expressed interest 
 
 ## Animation
 
-There has been some discussion about `scroll-snap` [in the pagination strategy issue](https://github.com/readium/readium-2/issues/10) but the spec has changed recently and [we’ll have to maintain both versions](https://css-tricks.com/introducing-css-scroll-snap-points/).
+There has been some discussion about `scroll-snap` [in the pagination strategy issue](https://github.com/readium/readium-2/issues/10) but the spec has changed recently and [we would have to maintain both versions](https://css-tricks.com/introducing-css-scroll-snap-points/).
 
-[Support is not great at the moment.](http://caniuse.com/#feat=css-snappoints)
+[Considering support is not great at the moment](http://caniuse.com/#feat=css-snappoints), an alternative will be a better fit as regards our cross-platform goal.
