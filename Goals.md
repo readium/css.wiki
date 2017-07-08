@@ -1,6 +1,6 @@
 Reading systems have to deal with extra issues authors might not know of. 
 
-**Performance, cross-platform implementations, number of platforms supported, webviews’ CSS and JS support, user settings management, etc. are many problems we have to take into account.** 
+**Performance, cross-platform implementations, number of platforms supported, CSS and JS support, styles’ scoping, the box model, user settings, etc. are many problems we have to take into account.** 
 
 As a consequence, design and development often results in technical compromises.
 
