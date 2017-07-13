@@ -1,0 +1,8 @@
+Tasks on Jiminy’s TODO list: 
+
+- document columns’ logic
+- provide a PostCSS config to turn CSS variables into a static representation
+- check options and pick one for programmatically documenting the CSS ([see CSS-tricks article](https://css-tricks.com/options-programmatically-documenting-css/))
+- implement standard viewport in CSS ([see HTML5 Hacks article](http://www.html5hacks.com/blog/2012/11/28/elegantly-resize-your-page-with-the-at-viewport-css-declaration/))
+- manage `ms-high-contrast-mode` in Windows and `monochrome` in MacOS/iOS
+- explore CSS containment to see if we can benefit from it in in terms of performance ([see Google Dev article](https://developers.google.com/web/updates/2016/06/css-containment))
