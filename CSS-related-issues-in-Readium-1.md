@@ -34,29 +34,29 @@ We’d better take those issues into account during development since they may b
 
 ## Images
 
-- [Cover image on Chrome is not correctly sized #342](https://github.com/readium/readium-shared-js/issues/342)
+- ~~[Cover image on Chrome is not correctly sized #342](https://github.com/readium/readium-shared-js/issues/342)~~
 - [Pages are incorrectly scaled when SVG height and width are specified - SDK #328](https://github.com/readium/readium-shared-js/issues/328)
-- [Images split #267](https://github.com/readium/readium-shared-js/issues/267)
-- [Chrome/Opera/Chromium-only bug (not Safari WebKit): cover image "fit" overflows in next column #144](https://github.com/readium/readium-shared-js/issues/144)
-- [Large images are clipped when rendered in two-column mode #138](https://github.com/readium/readium-shared-js/issues/138)
+- ~~[Images split #267](https://github.com/readium/readium-shared-js/issues/267)~~
+- ~~[Chrome/Opera/Chromium-only bug (not Safari WebKit): cover image "fit" overflows in next column #144](https://github.com/readium/readium-shared-js/issues/144)~~
+- ~~[Large images are clipped when rendered in two-column mode #138](https://github.com/readium/readium-shared-js/issues/138)~~
 - [Images not resizing to fit the screen in scrollview #64](https://github.com/readium/readium-shared-js/issues/64)
 - [Global styles are not applied to SVG #52](https://github.com/readium/readium-shared-js/issues/52)
-- [Cover image shows too large on Chrome, Firefox #464](https://github.com/readium/readium-js-viewer/issues/464)
+- ~~[Cover image shows too large on Chrome, Firefox #464](https://github.com/readium/readium-js-viewer/issues/464)~~
 
 ## CSS Support
 
-- [vh and vw CSS styles are ignored #337](https://github.com/readium/readium-shared-js/issues/337)
+- ~~[vh and vw CSS styles are ignored #337](https://github.com/readium/readium-shared-js/issues/337)~~
 - [CSS page-break-after / before / inside (avoid / always / etc.). #127](https://github.com/readium/readium-shared-js/issues/127)
 - [Support for alternate style tags #71](https://github.com/readium/readium-shared-js/issues/71)
 - [Night mode should be bound to alternate tagged stylesheet #111](https://github.com/readium/readium-js-viewer/issues/111)
 
 ## Settings
 
-- [Line height and word spacing settings (in addition to font-size, margins) #72](https://github.com/readium/readium-shared-js/issues/72)
-- [Current "themes" system only supports global background and foreground color #594](https://github.com/readium/readium-js-viewer/issues/594)
+- ~~[Line height and word spacing settings (in addition to font-size, margins) #72](https://github.com/readium/readium-shared-js/issues/72)~~
+- ~~[Current "themes" system only supports global background and foreground color #594](https://github.com/readium/readium-js-viewer/issues/594)~~
 - [Cannot change margins in Continuous mode #405](https://github.com/readium/readium-js-viewer/issues/405)
 - [allow users to inject custom CSS #208](https://github.com/readium/readium-js-viewer/issues/208)
-- [add setting to configure text justification #206](https://github.com/readium/readium-js-viewer/issues/206)
+- ~~[add setting to configure text justification #206](https://github.com/readium/readium-js-viewer/issues/206)~~
 
 ## a11y 
 
