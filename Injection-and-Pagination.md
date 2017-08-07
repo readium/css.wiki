@@ -1,55 +1,93 @@
+This page discusses how to inject and paginate EPUB contents.
+
 ## Injection
 
-**In order to scope authors’ styles and provide a reliable context, we’ll use web views (apps) and possibly an `iframe` (web apps).** Indeed, it kind of behaves like a nested window in the browser e.g. `height: 100vh` is 100% of the web view’s and `iframe`’s height.
+Depending on the platform and version you’re developing for, contents must be injected into: 
 
-**[Web components (and the Shadow DOM)](https://developers.google.com/web/fundamentals/getting-started/primers/shadowdom) could be seen as another option for the web version long-term but it currently needs polyfilling.**
+- a web view;
+- a chrome view;
+- an iframe.
 
-What’s interesting in shadow DOM is the CSS scoping (+ you can create custom elements like `<book-page>`, `<book-header>`, etc.), but it doesn’t provide a security boundary like `iframe`.
+Indeed, we must provide authors with a reliable context in which their styles and scripts are scoped.
 
-Other options e.g. **injecting in a `<div>` or a custom xml element are a no-no since it would create cascade and inheritance issues in CSS.**
+### Margins and dimensions
+
+Since we must take viewport units into account, especially `vh` (viewport height), at least the top and bottom margins must be set on this container, and not inside it.
+
+You may also want to set left and right margins on this container so that all margins are equal in the two-column view.
+
+Finally, on larger screens, you’ll have to set dimensions on this container so that it doesn’t become too large.
+
+### Background color
+
+Please note you must deal with the `background-color` outside this container, especially as the user can set reading modes (night, sepia, etc.). In other words, it must be synced with this user setting so that the entire screen is the same `background-color`.
 
 ## Pagination
 
-A cross-platform solution should make it a lot easier to manage, which means **[CSS multicolumns](https://www.w3.org/TR/css3-multicol/) are currently the solidest option.**
+Contents are paginated using [CSS multicolumns](https://www.w3.org/TR/css3-multicol/), for several reasons: 
 
-[It’s been available in all major browsers for a long time](http://caniuse.com/#feat=multicolumn), it’s one of the first modern spec providing responsive options (e.g. columns adapt to the space available or the font-size automatically) and it’s been already tried and tested–once again, it provides CSS authors with some kind of “reliability.”
+- [it’s been cross-platform for a long time](http://caniuse.com/#feat=multicolumn);
+- it’s responsive;
+- it’s tried and tested;
+- it brings some kind of interoperability since it has been used by a lot of Reading Systems and authors have been designing against them.
 
-On the other hand, there is quite a significant amount of issues…
+### Default
 
-- [`box-shadow` and `outline` are problematic](https://bugs.webkit.org/show_bug.cgi?id=14137);
-- fragmentation support is lacking (`break-after|before|inside`);
-- `margin-top` may be an issue in some cases;
-- [computated values for `height` and/or `width` may be incorrect](http://caniuse.com/#feat=multicolumn) in some cases (rounding);
-- tables, especially with vertical padding, can become a huge issue;
-- it is currently an hostile environment for the latest layout specs (i.e. flexbox and grid), with quite a lot of bugs we’ll have to document and report;
-- it breaks positioning (`position: fixed|absolute|sticky`), which is one reason why the [Financial Times went the JS route](https://labs.ft.com/articles/ft-columnflow/?mhq5j=e3);
-- there’s a significant amount of situations in which you can find yourself with text or images cut-off (tables, flexbox, grid, inline-block, float, etc.);
-- it was never meant to be used as a pagination mechanism, therefore the spec doesn’t deal with media queries (and there’s no column/container/element queries);
-- reflow can be tough;
-- historically, you can get corrupted results for offset, position, etc. in JS;
-- `column-span` is all or nothing, [authors have been asking for integer values for a while](http://labs.jensimmons.com/2016/examples/multicolumn-2.html);
-- there has been some discussion about `:nth-column` at some point in the spec but it disappeared for some reason—now, it could open up the possibility to support `left|right` values for `break-after|before`.
+Pagination is responsive by default, which means it is using relative values in order to adapt layout to the viewport and the current font size.
 
-It would be interesting to do some research on the [Opera Reader implementation](http://www.wiumlie.no/2011/reader/) to improve the multicol spec, which development has been stalling since 2011. 
+We’ve chosen this approach since it appears setting everything in pixels is more likely to create rounding errors and rendering issues (e.g. cut-off text) than letting the rendering engine deal with relative units on its own.
 
-**Paged overflow i.e. `overflow: -webkit-paged-x` could be considered a perfect match for this. Problem is there are negative signals on Chromium’s side.**
+The responsive design provide other benefits. For instance, if the reader is using an iPad in landscape mode and sets a bigger font size, the two-column view will automatically switch to a single-page view if needed.
 
-[Chrome has been gathering data for -webkit-paged-x|y since March, in case they want to deprecate and remove it at some point.](https://groups.google.com/a/chromium.org/forum/#!topic/chromium-reviews/B5_ePGRmCo8) 
+You can also limit line-length by setting a `max-width` for `body`.
 
-> // Paged overflow is currently done using the multicol implementation.
+Please note a user setting for the number of columns has been designed so that users can set the layout as they wish.
 
-It **relies on the multicolumn implementation in webkit** so we might think it doesn’t bloat Chrome that much but they’ve been aggressively removing stuff which impacts performance in the source code for a while. Removal includes specs Apple specifically implemented for iBooks from 2009–2012 ([e.g. `-webkit-line-box-contain`](https://groups.google.com/a/chromium.org/forum/#!msg/blink-dev/rKDXtqvgDv4/1Q5ByQllDAAJ)).
+### The RS owns :root and part of body
 
-Finally, there are issues with nested columns in the current webkit implementation.
+Since we must inject contents and columns are implemented at the `:root` level (i.e. `html`), the Reading System owns the entire styling for this selector.
 
-**CSS Regions could be seen as another option but developments have been stalling as well, available polyfills lack some important features, etc.**
+Font size is an important metric since the responsive design relies entirely on `rem` (root em) so this style must be enforced by any means necessary.
 
-Performance is also a huge problem. For instance, the [Adaptive Layout JavaScript-based implementation](http://sorotokin.com/adaptive-layout/) takes 3 seconds to “turn a page” on a low-cost-mid-range Android device released in 2016. And you can expect CSS regions to take twice the time columns require for rendering in perfect conditions.
+For `body`, we own: 
 
-Regions are not ready for prime time, although Microsoft has expressed interest in reviving activity around this spec. Google removed CSS Regions from Blink years ago but is open to discuss a new (and better) spec once the codebase is cleaned up.
+- `overflow`;
+- sizing: `(min-|max-) width`, `(min-|max-) height`, `box-sizing`;
+- spacing: `margin` and `padding`.
 
-## Animation
+You can control horizontal margins in several ways: 
 
-There has been some discussion about `scroll-snap` [in the pagination strategy issue](https://github.com/readium/readium-2/issues/10) but the spec has changed recently and [we would have to maintain both versions](https://css-tricks.com/introducing-css-scroll-snap-points/).
+1. using `column-gap` and `padding` for `:root`;
+2. using `column-gap` and `margin` for the web view/chrome view/iframe;
+3. using `padding` for `:root` and/or `body`.
 
-[Considering support is not great at the moment](http://caniuse.com/#feat=css-snappoints), an alternative will be a better fit as regards our cross-platform goal.
+Please note that when using `padding`, you must take it into account when sizing `:root` and/or `body`. Their widths contains the padding set for the element.
+
+### Patch and safeguards
+
+We’ve designed two extras for pagination: 
+
+1. a patch for HTML5 Suggested Rendering, which takes care of paged media;
+2. safeguards, which make sure some elements will be managed as expected by authors in columns.
+
+#### Patch
+
+The HTML5 patch deals with: 
+
+- fragmentation (`widows`, `orphans` and `page-break`);
+- hyphenation;
+- open type features;
+- horizontal margins (pixels have been converted to %);
+- normalization of `abbr` and `wbr`.
+
+You can use it with or without pagination, it should not make any difference.
+
+#### Safeguards
+
+Safeguards deal with:
+
+- media sizing (e.g. `img`, `svg`, `audio`, `video`);
+- word wrap for long strings (headings and links);
+- large table’s overflow.
+
+Once again, you can use it with or without pagination, it should not make any difference.
