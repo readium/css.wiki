@@ -11,6 +11,7 @@ Here is a list of articles about fundamental concepts we’ll have to deal with.
 - [CSS Isn’t Black Magic: Pulling Back The Curtains on Your Stylesheets](https://medium.freecodecamp.org/its-not-dark-magic-pulling-back-the-curtains-from-your-stylesheets-c8d677fa21b2)
 - [The CSS Box Model](https://css-tricks.com/the-css-box-model/) + [Box Sizing](https://css-tricks.com/box-sizing/) 
 - [Deep dive CSS: font metrics, line-height and vertical-align](https://iamvdo.me/en/blog/css-font-metrics-line-height-and-vertical-align)
+- [Font-size: An Unexpectedly Complex CSS Property](https://manishearth.github.io/blog/2017/08/10/font-size-an-unexpectedly-complex-css-property/)
 
 ## Fonts and text rendering
 
