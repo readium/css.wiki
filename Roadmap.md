@@ -30,7 +30,7 @@ Readium CSS
 
 ## Alpha
 
-- Support for CJK (RTL, vertical-writing)
+- Support for CJK (horizontal-writing) and RTL
 - Advanced paged + scroll rendering
 - Advanced page margins
 - Advanced user settings:
@@ -41,13 +41,13 @@ Readium CSS
     - text align;
     - paragraphs’ margin;
     - text indent.
-    
-## Beta
-
-- Extended support for non-Latin
-- Customizable themes
-- Support for monochrome and high-contrast modes
 - A11y-related user settings:
     - typefaces for dyslexia;
     - adjustments (italics -> roman, all bold text, line-height etc);
     - letter and word spacing.
+    
+## Beta
+
+- Support for vertical-writing (CJK)
+- Customizable themes
+- Support for monochrome and high-contrast modes
