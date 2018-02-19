@@ -20,9 +20,9 @@ We’d better take those issues into account during development since they may b
 
 ## RTL
 
-- [RTL Hebrew books do not render properly - columns are split #282](https://github.com/readium/readium-shared-js/issues/282)
-- [Arabic right-to-left page progression direction fails in Firefox (okay in Internet Explorer, WebKit / Chrome) #152](https://github.com/readium/readium-shared-js/issues/152)
-- [Layout corruption in Arabic Right-To-Left #516](https://github.com/readium/readium-js-viewer/issues/516)
+- ~~[RTL Hebrew books do not render properly - columns are split #282](https://github.com/readium/readium-shared-js/issues/282)~~
+- ~~[Arabic right-to-left page progression direction fails in Firefox (okay in Internet Explorer, WebKit / Chrome) #152](https://github.com/readium/readium-shared-js/issues/152)~~
+- ~~[Layout corruption in Arabic Right-To-Left #516](https://github.com/readium/readium-js-viewer/issues/516)~~
 
 ## MathML
 
@@ -39,7 +39,7 @@ We’d better take those issues into account during development since they may b
 - ~~[Images split #267](https://github.com/readium/readium-shared-js/issues/267)~~
 - ~~[Chrome/Opera/Chromium-only bug (not Safari WebKit): cover image "fit" overflows in next column #144](https://github.com/readium/readium-shared-js/issues/144)~~
 - ~~[Large images are clipped when rendered in two-column mode #138](https://github.com/readium/readium-shared-js/issues/138)~~
-- [Images not resizing to fit the screen in scrollview #64](https://github.com/readium/readium-shared-js/issues/64)
+- ~~[Images not resizing to fit the screen in scrollview #64](https://github.com/readium/readium-shared-js/issues/64)~~
 - [Global styles are not applied to SVG #52](https://github.com/readium/readium-shared-js/issues/52)
 - ~~[Cover image shows too large on Chrome, Firefox #464](https://github.com/readium/readium-js-viewer/issues/464)~~
 
@@ -54,7 +54,7 @@ We’d better take those issues into account during development since they may b
 
 - ~~[Line height and word spacing settings (in addition to font-size, margins) #72](https://github.com/readium/readium-shared-js/issues/72)~~
 - ~~[Current "themes" system only supports global background and foreground color #594](https://github.com/readium/readium-js-viewer/issues/594)~~
-- [Cannot change margins in Continuous mode #405](https://github.com/readium/readium-js-viewer/issues/405)
+- ~~[Cannot change margins in Continuous mode #405](https://github.com/readium/readium-js-viewer/issues/405)~~
 - [allow users to inject custom CSS #208](https://github.com/readium/readium-js-viewer/issues/208)
 - ~~[add setting to configure text justification #206](https://github.com/readium/readium-js-viewer/issues/206)~~
 
