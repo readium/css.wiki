@@ -1,4 +1,4 @@
-Readium CSS currently ships with RTL, CJK and vertical-writing specific stylesheets. This means implementers should load the stylesheet in their dedicated folder whenever needed, and disable some settings depending on the language of the publication.
+Readium CSS currently ships with RTL, CJK and vertical-writing specific stylesheets. This means implementers should load the stylesheets in their dedicated folder whenever needed, and disable some settings depending on the language of the publication.
 
 - RTL stylesheets are located in `dist/rtl`
 - CJK horizontal (LTR page-progression) stylesheets are located in `dist/cjk-horizontal`
