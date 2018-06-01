@@ -9,14 +9,14 @@ We’d better take those issues into account during development since they may b
 - [Extra blank pages appear in some spine items #199](https://github.com/readium/readium-shared-js/issues/199)
 - [CSS border clipping with some column-paginated reflowable documents #80](https://github.com/readium/readium-shared-js/issues/80)
 - [In 2 pages mode, the second page may not show up entirely #37](https://github.com/readium/readium-shared-js/issues/37)
-- [IE11 Single page continuous scroll height keeps growing for unexploded epubs #620](https://github.com/readium/readium-js-viewer/issues/620)
-- [Short pages on IE11 -- readium thinks this is two pages, rather than one #470](https://github.com/readium/readium-js-viewer/issues/470)
-- [Single page is considered two pages on IE 11 #465](https://github.com/readium/readium-js-viewer/issues/465)
+- ~~[IE11 Single page continuous scroll height keeps growing for unexploded epubs #620](https://github.com/readium/readium-js-viewer/issues/620)~~
+- ~~[Short pages on IE11 -- readium thinks this is two pages, rather than one #470](https://github.com/readium/readium-js-viewer/issues/470)~~
+- ~~[Single page is considered two pages on IE 11 #465](https://github.com/readium/readium-js-viewer/issues/465)~~
 - [Text is not renderered completely (cut off) #375](https://github.com/readium/readium-js-viewer/issues/375)
 
 ## Typography
 
-- [Inconsistent word-spacing across platforms (font metrics?) #51](https://github.com/readium/readium-shared-js/issues/51)
+- ~~[Inconsistent word-spacing across platforms (font metrics?) #51](https://github.com/readium/readium-shared-js/issues/51)~~
 
 ## RTL
 
